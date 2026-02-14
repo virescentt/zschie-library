@@ -1,0 +1,36 @@
+body {
+    height: 100vh;
+    margin: 0 auto 0 auto;
+    max-width: 1200px;
+    background-image: url("../img/background-newspapers.jpg");
+    box-sizing: border-box;
+}
+header {
+    display: flex;
+}
+.book {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-weight: bold;
+}
+.book img {
+    border: 1px solid brown;
+    width: 270px;
+    height: 480px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+main {
+    margin: 20px 10px;
+    height: 100vh;
+}
+.books_container {
+    display: flex;
+    gap: 20px;
+}
+a {
+    text-decoration: none;
+    text-transform: none;
+    color: black;
+}
