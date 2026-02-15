@@ -1,13 +1,39 @@
 body {
-    height: 100vh;
+    height: 2000px;
     margin: 0 auto 0 auto;
     max-width: 1200px;
     background-image: url("../img/background-newspapers.jpg");
     box-sizing: border-box;
 }
-header {
+.body-shadow {
+    height: inherit;
     display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: white; 
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)
 }
+
+header, footer {
+    display: flex;
+    background-color: chocolate; 
+    padding: 0 40px; 
+    align-items: center; 
+    gap: 50px;
+    height: 150px;
+}
+.search {
+    padding-left: 26px;
+    width: 600px; 
+    height: 3rem; 
+    border: 1px solid white; 
+    border-radius: 20px;
+    font-size: 2em;
+}
+.search::placeholder {
+    font-style: italic;
+}
+
 .book {
     display: flex;
     flex-direction: column;
@@ -28,9 +54,18 @@ main {
 .books_container {
     display: flex;
     gap: 20px;
+    padding: 0 50px;
 }
 a {
     text-decoration: none;
     text-transform: none;
     color: black;
+}
+.xxl {
+    padding: 100px;
+    width: 50%;
+
+    /* --bs-btn-padding-y: 1.5rem; */
+    /* --bs-btn-padding-x: rem; */
+    --bs-btn-font-size: 3rem;
 }
