@@ -61,6 +61,14 @@ a {
     text-transform: none;
     color: black;
 }
+
+
+.left-container {
+    flex-grow: 1;
+}
+.right-container {
+    flex-grow: 3;
+}
 .xxl {
     padding: 100px;
     width: 50%;

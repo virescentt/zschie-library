@@ -11,4 +11,14 @@ if (!$conn) {
     die("Connection failed");
 }
 
+function makeRequest($conn, $customPgQuery = "SELECT * FROM book") {
+    $res = pg_query($conn, $customPgQuery);
+            
+    if (!$res) {
+        die("Query failed: " . pg_last_error($conn));
+    }
+
+    return pg_fetch_all($res);
+}
+
 ?>
