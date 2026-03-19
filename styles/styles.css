@@ -11,7 +11,7 @@ body {
     flex-direction: column;
     justify-content: space-between;
     background-color: white; 
-    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
 }
 
 header, footer {
@@ -28,7 +28,7 @@ header, footer {
     height: 3rem; 
     border: 1px solid white; 
     border-radius: 20px;
-    font-size: 2em;
+    font-size: 1em;
 }
 .search::placeholder {
     font-style: italic;
@@ -48,8 +48,8 @@ header, footer {
     object-fit: cover;
 }
 main {
-    margin: 20px 10px;
-    height: 100vh;
+    padding: 20px;
+    height: 100%;
 }
 .books_container {
     display: flex;
@@ -76,4 +76,10 @@ a {
     /* --bs-btn-padding-y: 1.5rem; */
     /* --bs-btn-padding-x: rem; */
     --bs-btn-font-size: 3rem;
+}
+
+.pretitle {
+    display: inline-block; 
+    font-size: 20px; 
+    color: grey;
 }

@@ -11,6 +11,8 @@ if (!$conn) {
     die("Connection failed");
 }
 
+$FULL_PATH = 'http://localhost:5000/';
+
 function makeRequest($conn, $customPgQuery = "SELECT * FROM book") {
     $res = pg_query($conn, $customPgQuery);
             
