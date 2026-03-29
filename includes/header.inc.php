@@ -15,7 +15,7 @@
 <body>
     <div class="body-shadow">
         <header>
-            <h1 style="font-size: 40px; color: white">Book Library</h1>
+            <h1><a style="font-size: 40px; color: white" href="../../index.php">Book Library</a></h1>
             <nav>
                 <input class="search" type="text" placeholder="Search for a book...">
             </nav>

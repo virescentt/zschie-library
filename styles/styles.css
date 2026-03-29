@@ -18,9 +18,9 @@ header, footer {
     display: flex;
     background-color: chocolate; 
     padding: 0 40px; 
-    align-items: center; 
     gap: 50px;
     height: 150px;
+    align-items: center;
 }
 .search {
     padding-left: 26px;
@@ -28,7 +28,7 @@ header, footer {
     height: 3rem; 
     border: 1px solid white; 
     border-radius: 20px;
-    font-size: 1em;
+    font-size: 1.5em;
 }
 .search::placeholder {
     font-style: italic;
@@ -48,7 +48,7 @@ header, footer {
     object-fit: cover;
 }
 main {
-    padding: 20px;
+    padding: 20px 30px;
     height: 100%;
 }
 .books_container {
@@ -64,10 +64,11 @@ a {
 
 
 .left-container {
-    flex-grow: 1;
+    width: fit-content;
+    margin-right: auto;
 }
 .right-container {
-    flex-grow: 3;
+    width: 70%;
 }
 .xxl {
     padding: 100px;
@@ -82,4 +83,34 @@ a {
     display: inline-block; 
     font-size: 20px; 
     color: grey;
+}
+
+.bookOptionBtn {
+    display: block;
+    width: 100%; 
+    padding: 10px; 
+    font-size: 25px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.collapse,
+.collapsing {
+    transition: none !important;
+}
+
+.filters-container{
+    display: flex;
+    justify-content: center;
+    gap: 10%;
+}
+
+.filters-container{
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 100px;
+}
+
+#filter-form{
+    width: 20%;
 }
