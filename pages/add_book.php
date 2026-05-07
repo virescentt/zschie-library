@@ -1,11 +1,11 @@
-<?php include './includes/header.inc.php' ?>
+<?php include '../includes/header.inc.php' ?>
     
     <main style="margin: 20px 20px; ">
         <h1>Add A New Book</h1>
         <p>Fill in all required fields to add a new book in our library.</p>
         <div style="display: flex;">
         <section style="flex-grow: 1;" class="form-book-section">
-            <form class="mb-4 needs-validation" id="idAddBook-form" method="POST" enctype="multipart/form-data" action="/service/add_book.services.php" novalidate>
+            <form class="mb-4 needs-validation" id="idAddBook-form" method="POST" enctype="multipart/form-data" action="../service/add_book.services.php" novalidate>
                 <fieldset style="display: flex; flex-direction: column; ">
                     <div class="mb-3">
                         <label class="form-label" for="idTitle">Title: </label>
@@ -21,16 +21,17 @@
                     <div class="mb-3">
                         <label for="idGenre">Genre: </label>
                         <select required name="genre" id="idGenre">
-                            <option value="Romance">Romance</option>
-                            <option value="Thriller">Thriller</option>
-                            <option value="Crime">Crime</option>
-                            <option value="Biography">Biography</option>
-                            <option value="Dystopian">Dystopian</option>
-                            <option value="Fantasy">Fantasy</option>
-                            <option value="Science Fiction">Science Fiction</option>
-                            <option value="Literaly Fiction">Literaly Fiction</option>
-                            <option value="Classic">Classic</option>
-                            <option value="Psychological Fiction">Psychological Fiction</option>
+                           <?php
+                            $genres = [
+                                'Romance', 'Thriller', 'Crime', 'Biography', 
+                                'Dystopian', 'Fantasy', 'Science Fiction', 
+                                'Literary Fiction', 'Classic', 'Psychological Fiction'
+                            ];
+
+                            foreach ($genres as $genre) {
+                                echo "<option value=\"$genre\">$genre</option>"; 
+                            }
+                            ?>
                         </select>
                         <label for="idPublishYear">Publish Year: </label>
                         <select required name="publish_year" id="idPublishYear">
@@ -38,8 +39,7 @@
                     </div>
                     <div class="mb-3">
                         <label class="form-label" for="idDescription" style="display: block">Description of the book</label>
-                        <textarea rows="5" cols="50" name="description" id="idDescription" placeholder="F.ex.NVC is an empathetic communication process designed to resolve conflict, deepen relationships, and foster cooperation.">
-                        </textarea>
+                        <textarea rows="5" cols="50" name="description" id="idDescription" placeholder="F.ex.NVC is an empathetic communication process designed to resolve conflict, deepen relationships, and foster cooperation."></textarea>
                         <!-- <label class="form-label" style="display: block" for="idDescription">Description of the book: </label> -->
                     </div>
                     <div class="mb-3">
@@ -61,6 +61,5 @@
         </div>
         <button type="submit" form="idAddBook-form" class="btn btn-primary btn-lg btn-block" style=" font-size: 2em; width: 100%">Add a book</button>
     </main>
-    <script type="module" src="./publishYearSelect.js"></script>
-    <script type="module" src="./bsFormValidation.js"></script>
-<?php include './includes/footer.inc.php' ?>
+
+<?php include '../includes/footer.inc.php' ?>

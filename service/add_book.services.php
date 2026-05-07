@@ -43,7 +43,18 @@ $query = "
 $res = pg_query_params($conn, $query, $values);
 
 if ($res) {
-    echo "Book added!";
+    echo "
+    <div style='align-items: center;'>
+        <h1>Book is added!</h1>
+        <a href='/index.php'>
+            <h2>⬅ Back home</h2>
+        </a>
+        <a href=''>
+            <h2>View your library</h2>
+        </a>
+    </div>
+
+    ";
 } else {
     echo "Error: " . pg_last_error($conn);
 }
