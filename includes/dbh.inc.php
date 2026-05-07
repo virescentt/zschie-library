@@ -1,24 +1,25 @@
 <?php
-$host = 'aws-1-eu-west-1.pooler.supabase.com';
-$port = '5432';
-$dbname = 'postgres';
-$user = 'postgres.cyikqrctdaqxzdrhiluj';
-$password = '150k230744598945';
+$host = 'localhost';
+$dbname = 'library_zschie';
+$user = 'root';
+$password = '';
 
-$conn = pg_connect("host=$host port=$port dbname=$dbname user=$user password=$password sslmode=require");
 
-if (!$conn) {
+$conn = new mysqli($host, $user, $password, $dbname);
+
+if ($conn -> connect_error) {
     die("Connection failed");
 }
 
-function makeRequest($conn, $customPgQuery = "SELECT * FROM book") {
-    $res = pg_query($conn, $customPgQuery);
-            
+function makeRequest($query = "SELECT * FROM book") {
+    global $conn;
+
+    $res = $conn->query($query);
+
     if (!$res) {
-        die("Query failed: " . pg_last_error($conn));
+        die("Query failed: " . $conn->error);
     }
 
-    return pg_fetch_all($res);
+    return $res->fetch_all(MYSQLI_ASSOC);
 }
-
 ?>

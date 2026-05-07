@@ -12,20 +12,20 @@
         <button class="my-carousel-btn prev">&#10094;</button>
         <div class="books_container my-carousel">
             <?php
-            $res = pg_query($conn, "SELECT id, title, author, image_url FROM book");
-            
-            if (!$res) {
-                die("Query failed: " . pg_last_error($conn));
-            }
+            $res = makeRequest("SELECT id, title, author, image_url FROM book");
 
-            while ($row = pg_fetch_assoc($res)) :?>
+            foreach ($res as $row) : ?>
                 <div class="my-carousel-item">
                     <a class="book" href="./book.php?id=<?= $row['id'] ?>">
                         <img src="<?= htmlspecialchars($row['image_url']) ?>" alt="">
-                        <p style="text-align: center; margin-bottom: 0px">"<?= htmlspecialchars($row['title']) ?>" by <?= htmlspecialchars(string: $row['author']) ?></p>
+                        <p style="text-align: center; margin-bottom: 0px">
+                            "<?= htmlspecialchars($row['title']) ?>"
+                            by
+                            <?= htmlspecialchars($row['author']) ?>
+                        </p>
                     </a>
                 </div>
-            <?php endwhile; ?>
+            <?php endforeach; ?>
         </div>
         <button class="my-carousel-btn next">&#10095;</button>
     </section>

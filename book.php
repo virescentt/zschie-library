@@ -1,4 +1,5 @@
-<?php include 'includes/header.inc.php'; ?>
+<?php global $conn;
+include 'includes/header.inc.php'; ?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -14,7 +15,7 @@
         die("Invalid ID");
     }
 
-    $bookData = makeRequest($conn, "SELECT title, author, genre, publish_year, description, image_url FROM book WHERE id = $id"); ?>
+    $bookData = makeRequest("SELECT title, author, genre, publish_year, description, image_url FROM book WHERE id = $id"); ?>
 
     <?php foreach ($bookData as $row): ?>
         <div style="display: flex;">
