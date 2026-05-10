@@ -9,7 +9,6 @@ if (!isset($_GET['id'])) {
 $id = $_GET['id'];
 $error = '';
 
-// Получаем текущие данные книги
 $stmt = $pdo->prepare("SELECT * FROM books WHERE id = :id");
 $stmt->execute(['id' => $id]);
 $book = $stmt->fetch();
@@ -25,7 +24,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $description = trim($_POST['description']);
     $year = (int)$_POST['publish_year'];
 
-    // По умолчанию оставляем старую картинку
     $imageName = $book['image'];
 
     if (empty($title) || empty($author)) {

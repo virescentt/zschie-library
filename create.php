@@ -11,10 +11,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $imageName = null;
 
-    // Логика загрузки картинки
     if (!empty($_FILES['image']['name'])) {
         $targetDir = "uploads/";
-        $fileName = time() . '_' . basename($_FILES["image"]["name"]); // Уникальное имя
+        $fileName = time() . '_' . basename($_FILES["image"]["name"]);
         $targetFilePath = $targetDir . $fileName;
         $fileType = pathinfo($targetFilePath, PATHINFO_EXTENSION);
 

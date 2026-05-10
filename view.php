@@ -14,7 +14,6 @@ if (!$book) {
     die("Książka nie istnieje.");
 }
 
-// Логика для текста (свернуть/развернуть)
 $rawDescription = $book['description'] ?? 'Brak opisu.';
 $fullDesc = nl2br(htmlspecialchars($rawDescription));
 $isLong = mb_strlen($rawDescription, 'UTF-8') > 200;
@@ -86,7 +85,6 @@ if ($isLong) {
 </div>
 
 <script>
-    // Простой скрипт для переключения видимости блоков
     function toggleDesc() {
         var shortDesc = document.getElementById('descShort');
         var fullDesc = document.getElementById('descFull');
